@@ -2,9 +2,13 @@
 
 基于 2023 年纽约 Citi Bike 的 3,490 万笔有效骑行记录，分析早晚高峰的车辆流动，预测各站点的借还需求，并评估不同调运方案和 Spark 集群的计算性能。
 
-**[下载完整项目 ZIP](https://github.com/king10310621/BikeFlow/archive/refs/heads/main.zip)**　·　[阅读实验报告](BikeFlow-report.pdf)　·　[查看实验记录](emr/README.md)　·　[答辩讲稿与问答](答辩讲稿与问答.md)
+**[在线打开可视化看板](https://king10310621.github.io/BikeFlow/)**　·　**[下载完整项目 ZIP](https://github.com/king10310621/BikeFlow/archive/refs/heads/main.zip)**　·　[阅读实验报告](BikeFlow-report.pdf)　·　[查看实验记录](emr/README.md)　·　[答辩讲稿与问答](答辩讲稿与问答.md)
 
-## 直接体验
+## 在线体验
+
+直接打开 [BikeFlow 看板](https://king10310621.github.io/BikeFlow/)，无需登录。点击右上角“答辩演示”，可按步骤查看站点潮汐、预测与调度、节假日反例和 Spark 实测结果。首次访问需要加载约 4.9 MB 的页面，之后切换参数无需连接云端计算服务。
+
+## 离线体验
 
 1. 下载 ZIP 并完整解压，进入 `BikeFlow-main` 文件夹。
 2. 双击 `BikeFlow.html`，用 Edge 或 Chrome 打开。看板内置数据，可以离线浏览，无需安装 Python、Java 或登录云平台。
