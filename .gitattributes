@@ -1,0 +1,5 @@
+# Preserve bytes used by the benchmark and SHA256SUMS on every OS.
+* -text
+*.jar binary
+*.pdf binary
+*.npz binary

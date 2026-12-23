@@ -1,0 +1,382 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BikeFlow 4 · 纽约骑行与调度实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#172c3a;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e3e;color:white}header>div,main{max-width:1540px;margin:auto;padding:0 3.4vw}header>div,nav,.row,.filters,.modes,.tools,.legend{display:flex;align-items:center;gap:12px}
+header>div{height:70px;gap:4vw}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}nav{gap:1.7vw;height:100%}button,select,input{font:inherit;color:inherit;cursor:pointer;border:1px solid #d7e0e6;border-radius:7px;background:white;padding:7px 12px}button:hover,select:hover{border-color:#14948a;color:#097c70}nav button{border:0;background:none;color:#b8c9d2;padding:0 3px;height:100%;border-radius:0;border-bottom:3px solid transparent;white-space:nowrap}nav button.on,nav button:hover{color:#70ead2;border-color:#70ead2}
+header small{margin-left:auto;color:#c6d6de;letter-spacing:1px}.row{justify-content:space-between}main{padding-bottom:20px}.filters{flex-wrap:wrap;gap:9px}h1{font-size:25px;margin:0;letter-spacing:-.5px}h2{font-size:16px;margin:0}p{margin:5px 0}small,.muted,footer{color:#657b89;font-size:12px}.head{margin:22px 0 16px}.cards{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}.cards,.panel,.side{background:white;border-radius:14px;border:1px solid #dce5e9;overflow:hidden}.card{margin:16px 0;padding:0 22px;border-right:1px solid #e4ebee}.card:last-child{border:0}.card b{display:block;font-size:26px;font-weight:650;line-height:1.4}.card span{color:#586f7e;font-size:13px}.board{display:grid;grid-template-columns:minmax(0,1fr) 375px;gap:16px}.panel{position:relative;min-width:0}.modes{background:#e4ecef;padding:3px;border-radius:9px;gap:0}.modes button{background:none;border:0;padding:6px 14px;color:#526d78;font-size:13px}.modes button.on{background:white;color:#006e64;font-weight:600;box-shadow:0 1px 4px #1c455821}.mapbar{padding:12px 16px;flex-wrap:wrap;gap:6px}.legend{flex-wrap:wrap;font-size:12px;gap:10px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.map{height:clamp(440px,58vh,730px);position:relative;background:#d5e6ee}canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}.tools{position:absolute;right:14px;top:14px;flex-direction:column;gap:3px}.tools button{font-weight:600;width:36px;height:36px;padding:0;font-size:18px;box-shadow:0 2px 6px #20344115}.side{height:calc(clamp(440px,58vh,730px) + 65px);padding:17px 19px;overflow:auto;scrollbar-width:thin}.side h2{margin-bottom:8px}.side .row{gap:5px}.chip{background:#e4f5f0;color:#08756c;font-size:12px;border-radius:5px;padding:4px 7px}.search{width:100%;cursor:text;margin:6px 0}.list button{display:flex;width:100%;align-items:center;justify-content:space-between;text-align:left;border:0;padding:9px 6px;gap:10px;border-bottom:1px solid #edf1f3;font-size:13px;border-radius:4px}.list button:hover,.list button.sel{background:#eff7f6}.list b{white-space:nowrap}.side h3{font-size:16px;margin:13px 0 6px}.note{padding:12px;background:#f1f6f8;margin:12px 0;font-size:12px;color:#405968;border-radius:8px}.bars{margin:10px 0 0;height:92px;border-bottom:1px solid #dce5e9;display:flex;gap:3px}.bars div{display:flex;flex:1;gap:1px;align-items:end}.bars i{flex:1;border-radius:2px 2px 0 0}.bars div.peak{background:#edf3f7}hr{border:0;border-top:1px solid #e5eaee;margin:15px 0}.tip{position:absolute;display:none;pointer-events:none;background:#102e3eee;color:white;padding:8px 11px;border-radius:7px;font-size:12px;max-width:240px}.credit{position:absolute;bottom:0;right:0;background:#ffffffe0;font-size:10px;color:#59717d;padding:2px 6px}.stats{padding:22px}.stats h2{margin:5px 0 15px}.track{height:9px;border-radius:6px;background:#e6eef2;margin:6px 0 16px}.track div{background:#139788;border-radius:6px;height:100%}footer{margin-top:14px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:right;padding:7px 3px;border-bottom:1px solid #e6edef}td:first-child,th:first-child{text-align:left}
+@media(max-width:1000px){header small{display:none}.board{grid-template-columns:minmax(0,1fr) 330px}.head{align-items:flex-start;flex-direction:column}.card{padding:0 13px}.card b{font-size:22px}}
+@media(max-width:760px){.board{display:block}.side{margin-top:12px;height:auto;max-height:680px}.cards{grid-template-columns:1fr 1fr}.card{margin:9px 0}.card b{font-size:20px}.map{height:410px}header>div{height:auto;display:block;padding-top:10px}nav{height:44px;justify-content:space-between;gap:0}nav button{font-size:12px}.filters{gap:5px}button,select{padding:6px 9px;font-size:13px}.head{margin-top:13px}h1{font-size:21px}}
+header>div{gap:2.5vw}nav{gap:1.35vw}nav button{font-size:14px} .head{flex-wrap:wrap}select{max-width:225px}.stats{padding:20px} .stats h2{margin-bottom:10px}.side{height:calc(clamp(440px,58vh,730px) + 58px)} .stats svg{max-height:350px} @media(max-width:880px){header>div{display:block;height:auto;padding-top:8px}nav{height:46px;justify-content:space-between;overflow:auto}nav button{font-size:12px}.side{height:auto;max-height:600px}.card span{font-size:12px}}
+#start{margin-left:auto;color:#9dffea;background:#193f50;border-color:#588695;white-space:nowrap;font-weight:600}nav{overflow-x:auto;min-width:0}
+#tour{margin-top:14px;padding:11px 18px;border-left:4px solid #078778;background:#def2ef;color:#0d4847;font-size:15px}
+#tour .row{flex-wrap:wrap}#tour button{background:#103b4b;color:white;border:0}#tour button:disabled{opacity:.45}
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px 9px;margin:9px 0 18px}.cal>b{text-align:center;color:#546a78;font-weight:500}.emptydays{grid-column:span 4}.peakcell small{display:block;color:#385269}
+.peakcell button{display:flex;justify-content:space-between;width:100%;font-weight:650;line-height:1.23;border-radius:4px;border:0;padding:4px 8px;margin-bottom:2px;font-size:14px;font-variant-numeric:tabular-nums}
+.peakcell button span{font-size:12px;font-weight:400}.plus{background:color-mix(in srgb,#0d9f87 var(--pct),white);color:#034b42}.minus{background:color-mix(in srgb,#ef683d var(--pct),white);color:#962d12}.flat{background:#f2f4f6}
+.peakcell button[aria-pressed=true],.peakcell button:hover{outline:2px solid #143b53;outline-offset:0;color:#0b2b3b}
+.side h2{line-height:1.55}.side .row{flex-wrap:wrap}button:focus-visible,select:focus-visible{outline:3px solid #ce7212}
+@media(max-width:1010px){header>div{display:block;position:relative;padding-top:8px;height:auto}nav{height:45px;justify-content:space-between}#start{position:absolute;right:3.4vw;top:8px}.cal{gap:5px}.peakcell button{font-size:12px;padding:4px}.stats{padding:13px}}
+@media(max-width:600px){.cal{gap:5px 3px}.peakcell button{padding:6px 2px;font-size:11px}.peakcell button span{font-size:10px}#tour{font-size:13px}.card b{font-size:18px}.card{padding:0 8px}.card small{font-size:11px}.card span{font-size:11px}.stats table{font-size:11px}.filters select{max-width:100%}}
+
+/* Keep the evidence and the controls together during a presentation. */
+#tour .row{display:grid;grid-template-columns:auto 1fr auto;gap:14px}
+#tour .row>span{text-align:center;font-weight:500}
+#tour button{min-width:76px;padding:6px 10px}
+#tour button:not(:disabled):hover{background:#096c66}
+#tour button:disabled{cursor:default}
+#tour small{margin-right:14px;color:#355e61}
+#tour{padding:8px 14px;margin-top:10px;border-radius:0 9px 9px 0;font-size:16px}
+.benchBar{display:grid;grid-template-columns:100px 1fr 63px;align-items:center;margin:12px 0;font-size:14px}
+tr.ref{background:#e7f3fe;color:#115890}
+tr.winner{background:#def5ee;color:#07574f;font-weight:600}
+.side .sel{box-shadow:inset 3px 0 #087c70}
+.routeFocus{padding:10px 12px;background:#e7f5f2;border-left:3px solid #087c70;margin:4px 0 12px;overflow-wrap:anywhere}
+#filters select{max-width:min(300px,100%);text-overflow:ellipsis}
+@media(min-width:1011px){
+ body:has(#tour:not([hidden])) header>div{height:54px}
+}
+@media(min-width:761px){
+ #tour:not([hidden])~.head{margin:10px 0;flex-direction:row;align-items:center;gap:6px}
+ #tour:not([hidden])~.head p{margin:0;font-size:13px;color:#486474}
+ #tour:not([hidden])~.cards{margin-bottom:11px}
+ #tour:not([hidden])~.cards .card{margin:9px 0}
+ #tour:not([hidden])~.board{--pane:clamp(390px,100vh - 316px,800px)}
+ #tour:not([hidden])~.board .side{height:var(--pane);max-height:none;padding:14px 16px}
+ #tour:not([hidden])~.board .mapbar{padding:7px 14px;min-height:51px}
+ #tour:not([hidden])~.board .map{height:calc(var(--pane) - 53px)}
+ #tour:not([hidden])~.board .stats{padding:14px 18px}
+ #tour:not([hidden])~.board table{font-size:13px}
+ #tour:not([hidden])~.board td,#tour:not([hidden])~.board th{padding:5px 3px}
+ #tour:not([hidden])~.board .list button{padding:7px 8px}
+ #tour:not([hidden])~.board .note{font-size:13px;margin:9px 0;padding:9px}
+ #tour:not([hidden])~.board .stats h2{margin:0 0 7px}
+ #tour:not([hidden])~.board .stats svg{display:block;max-height:clamp(230px,100vh - 556px,440px)}
+ #tour:not([hidden])~.board .stats svg.cost{max-height:clamp(260px,100vh - 460px,490px)}
+ #tour:not([hidden])~.board .cal{margin:7px 0 10px}
+}
+@media(max-width:1100px){
+ #tour small{display:none}
+ #tour .row{gap:8px}
+ #tour{font-size:14px}
+ #tour button{min-width:64px}
+ #tour:not([hidden])~.board{--pane:clamp(390px,100vh - 380px,800px)}
+ #tour:not([hidden])~.board .stats{padding:12px}
+}
+@media(min-width:761px) and (max-height:830px){
+ #tour{margin-top:6px;padding:5px 10px}
+ #tour:not([hidden])~.head{margin:5px 0}
+ #tour:not([hidden])~.head h1{font-size:21px}
+ #tour:not([hidden])~.cards .card{margin:5px 0}
+ #tour:not([hidden])~.cards .card b{font-size:23px}
+ #tour:not([hidden])~.board{--pane:clamp(370px,100vh - 271px,550px)}
+ #tour:not([hidden])~.board .benchBar{margin:5px 0}
+ #tour:not([hidden])~.board td,#tour:not([hidden])~.board th{padding:3px}
+ #tour:not([hidden])~.board .list button{padding:5px 7px}
+ #tour:not([hidden])~.board .cal{row-gap:2px;margin:2px 0 6px}
+ #tour:not([hidden])~.board .peakcell button{padding:2px 5px}
+ #tour:not([hidden])~.board .stats{padding:9px 14px}
+ #tour:not([hidden])~.board .stats svg.cost{max-height:clamp(255px,100vh - 390px,410px)}
+}
+@media(max-width:760px){
+ #tour .row{grid-template-columns:1fr auto}
+ #tour .row>span{grid-row:2;grid-column:1/-1;text-align:left}
+ #tour{padding:8px 10px}
+ .filters,.head>div{max-width:100%}
+ .benchBar{grid-template-columns:88px 1fr 53px;font-size:12px}
+ .legend{gap:6px}
+}
+</style>
+<header><div><strong><svg width="42" height="34" viewBox="0 0 44 32" fill="none" stroke="#65ebce" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="22" r="8"/><circle cx="34" cy="22" r="8"/><path d="M10 22 17 9 24 22H10M24 22 30 9H17L15 5M12 5H19M34 22 28 3H35"/></svg>BikeFlow</strong><nav id="nav"></nav><button id="start" onclick="tourGo(guideStep<0?0:-1)">答辩演示</button></div></header>
+<main><div id="tour" hidden aria-live="polite"></div><div class="row head"><div><h1 id="title"></h1><p class="muted" id="sub"></p></div><div id="filters" class="filters"></div></div><div id="cards" class="cards"></div>
+<div class="board"><div class="panel"><div class="row mapbar" id="mapbar"></div><div class="map" id="map"><canvas id="plot" aria-label="纽约站点空间分布，可拖动缩放"></canvas><div class="tools"><button title="放大" onclick="zoom(1.4)">+</button><button title="缩小" onclick="zoom(1/1.4)">−</button><button title="全市范围" onclick="home(true)">⤢</button><button title="回到中心区" onclick="home()">⌂</button></div><div class="tip" id="tip"></div><div class="credit">边界 NYC DCP　·　直线距离近似　·　滚轮缩放 / 拖动平移</div></div><div id="perf" class="stats" hidden></div></div><div id="side" class="side"></div></div>
+<footer>数据来自 Citi Bike 纽约 2023 年归档、Open-Meteo / ERA5 与 NYC DCP。全年站点曲线截取自然年，归档另有 151 个跨年端点。工作日指周一至周五，含节假日。调度结果为历史模拟。</footer></main>
+<script>
+const D=__DATA__,S=D.station,$=id=>document.getElementById(id),C=$('plot'),c=C.getContext('2d')
+const fmt=n=>n.toLocaleString('en-US'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const blue='#1876c8',red='#dc573e',green='#087c70',palette=['#5176c3','#c06e15','#018c76','#b04987','#7848cb','#803e26']
+const sum=a=>a.reduce((s,t)=>s+t,0),sign=x=>(x>0?'+':'')+fmt(x),color=x=>x===0?'#92a4ae':x<0?red:blue
+const tags=['潮汐地图','热门流向','站点聚类','调度回测','需求预测','分区实验','成本收益'],titles=['站点借还与潮汐','热门骑行路线','站点行为聚类','逐峰调度回放','站点净流量预测','空间分区与负载倾斜','运输量与失衡改善']
+const desc=['按实际事件时间统计。点击站点后可对比早晚峰。','按出发时段排名。箭头表示方向，线宽表示次数。','全年五项行为特征 · 与预测使用的一季度聚类分开计算。','12 月测试集 · 历史模拟，库存与容量为假设值。','按高峰开始前的信息滚动预测，正值为净流入。','前十个月确定分区，后两个月验证。逻辑分区数与物理节点数不同。','选取策略查看 12 月结果，曲线连接当前预算下未被其他方案同时超越的点。']
+let tab=0,day='W',band='AM',mode=0,k=4,budget=200,method='0.6',pick=-1,route=-1,cluster=-1,rows=[],edges=[],grid=[],cx=2.3,cy=-.9,span=15,W,H,z,drag=null,date=0,parts=8,site=0
+const methods=[['near','就近优先'],['history','历史均值 + 流'],['spark','Spark + 流'],...['0','0.2','0.6','1.2','2','4'].map(x=>[x,'完整模型 λ = '+x])]
+palette.push('#bc3a27','#08a7ad','#364e74','#a58c1f','#6c8435','#5f4c96','#a63360','#538ddd','#ce5477','#964c13','#674c41')
+const dot=(a,b)=>'<span><i class="dot" style="background:'+a+'"></i>'+b+'</span>'
+function select(items,value,fn){return '<select onchange="'+fn+';route=cluster=routeStation=-1;if(tab!==0)pick=-1;render()">'+items.map(([x,l])=>'<option '+(x==value?'selected':'')+' value="'+x+'">'+l+'</option>').join('')+'</select>'}
+function modes(options,idx,code){return '<div class="modes">'+options.map((s,i)=>'<button class="'+(idx===i?'on':'')+'" onclick="'+code+'='+i+';render()">'+s+'</button>').join('')+'</div>'}
+function cards(list){$('cards').innerHTML=list.map(([a,b,l])=>'<div class="card"><span>'+a+'</span><b>'+b+'</b><small>'+l+'</small></div>').join('')}
+function gotoTab(i,viaGuide=false){if(!viaGuide&&guideStep>=0)tourGo(-1);$("tip").style.display="none";tab=i;pick=route=cluster=routeStation=-1;mode=0;if(band==='REST'&&[3,4].includes(tab))band='AM';cx=2.3;cy=-.9;span=15;render()}
+function series(i){return S[i][day==='W'?4:5]}
+function inBand(h){let a=h===7||h===8,p=h===17||h===18;return band==='AM'?a:band==='PM'?p:!a&&!p}
+
+tags.push('集群实测');titles.push('扩大并行度，能省多少时间？')
+desc.push('2023 年 12 月 · 站点分时聚合 · 同一份 JAR 与输入 · 计时从构造 RDD 到收回结果')
+let scaleN=42,baseline='local24',metric='median'
+function showBench(){
+ const groups=[['local2','本机 2 线程'],['local8','本机 8 线程'],['local14','本机 14 线程'],['local24','本机 24 线程'],['limited','云端受限组'],['emr','云端并行组']]
+ const a=D.bench[scaleN], cloud=a.emr, base=a[baseline], ref=groups.find(g=>g[0]===baseline)[1], value=g=>a[g][metric], stat=metric==='median'?'中位数':'均值'
+ const f=x=>x.toFixed(3), ratio=x=>x.toFixed(2)+'×', exec=[...new Set(cloud.executors)].join(' / ')
+ $('filters').innerHTML=select([[4,'小样本 · 4 片'],[20,'中样本 · 20 片'],[42,'整月 · 42 片']],scaleN,'scaleN=+this.value')+select(groups.slice(0,-1),baseline,'baseline=this.value')+select([['median','耗时中位数'],['mean','三轮均值']],metric,'metric=this.value')
+ cards([['原始骑行',fmt(a.raw),fmt(a.valid)+' 笔通过检查'],[ref,f(value(baseline))+' s','预热后 3 轮 · '+stat],['云端并行组',f(value('emr'))+' s','实际执行器数  '+exec],['相对加速比',ratio(value(baseline)/value('emr')),ref+' ÷ 云端并行组']])
+ const ratioNow=value(baseline)/value('emr')
+ const which=scaleN===42?'整月':scaleN===20?'中样本':'小样本'
+ const faster=ratioNow>1?'云端并行组更快':ratioNow<1?ref+'更快':'两组持平'
+ explain(which+'对比'+ref+'，预热后耗时'+stat+'的加速比为 '+ratio(ratioNow)+'，'+faster+'。')
+ const max=Math.max(...groups.map(([k])=>value(k)))
+ const bars=groups.map(([k,label])=>'<div class="benchBar"><span>'+label+'</span><span style="background:#edf3f6"><span style="display:block;height:15px;width:'+value(k)/max*100+'%;background:'+(k===baseline?blue:k==='emr'?green:'#a8bdca')+'"></span></span><b style="text-align:right">'+f(value(k))+'</b></div>').join('')
+ $('perf').innerHTML='<h2>六组执行时间 · 秒</h2><div class="legend">'+dot(blue,'所选对照')+dot(green,'云端并行组')+'</div>'+bars+'<h2>三轮原始耗时 · 秒</h2><table><tr><th>环境</th><th>第 1 轮</th><th>第 2 轮</th><th>第 3 轮</th></tr>'+groups.map(([k,label])=>'<tr class="'+(k===baseline?'ref':k==='emr'?'winner':'')+'"><td>'+label+'</td>'+a[k].sec.map(v=>'<td>'+v.toFixed(4)+'</td>').join('')+'</tr>').join('')+'</table>'
+ const tips={4:'只有 4 个输入分片，最多同时运行 4 个 Map 任务。比较多线程本机和云端，可看出小任务的分布式开销。',20:'第 3 轮耗时 6.6141 秒，最长 Map 用了 6.019 秒。同轮典型 Map 只用 0.542 秒。切换均值和中位数，观察结论如何变化。',42:'申请 8 个双核执行器，三轮实际参与 Map 的都是 7 个。将基线从 8 线程换到 24 线程，检查结论是否仍成立。'}
+ $('side').innerHTML='<h2>分布式执行证据</h2><table><tr><th>轮次</th><th>主机标识</th><th>重叠 ms</th><th>最慢 Map ms</th></tr>'+cloud.sec.map((v,i)=>'<tr><td>'+(i+1)+'</td><td>'+cloud.hosts[i]+'</td><td>'+cloud.overlap_ms[i]+'</td><td>'+fmt(cloud.map_max_ms[i])+'</td></tr>').join('')+'</table><p class="note">'+tips[scaleN]+'</p><h2>如何读这组测试</h2><p>两组云端均申请 8 个执行器。队列上限从 6 CU 调至 26 CU。受限组只有一个执行器参与 Map。</p><p>主机标识来自 Spark，不能据此认定物理服务器台数。重叠为不同主机标识下两个 Map 任务从调度到完成的最大重合时长。计时不含应用启动和最终写出。</p><h2>结果核对</h2><p>三轮均匹配 Python 独立计算的 '+fmt(a.keys)+' 个键。输出 SHA-256</p><code style="overflow-wrap:anywhere">'+a.sha256+'</code><p>作业 '+cloud.app+'</p>'
+}
+tags.push('站点影响');titles.push('调度后，哪些站点的失衡加重了？')
+desc.push('12 月 21 个工作日，完整模型与最小费用流，距离权重为 0.6。选择一个高峰查看站点和线路。')
+let selectedPeak=32,against='none',orderHarm=true,guideStep=-1
+const opponents=[['none','不调度'],['near','就近优先'],['history','历史均值 + 流'],['spark','Spark + 流'],['0','不计距离']]
+const peakName=i=>'12 月 '+Number(D.dispatch.dates[i>>1].slice(8))+' 日'+(i%2?'晚峰':'早峰')
+let routeStation=-1
+function peakRoute(st=-1){
+ date=selectedPeak>>1;band=selectedPeak%2?'PM':'AM';method='0.6';gotoTab(3,guideStep===5||guideStep===6)
+ const i=edges.findIndex(e=>e[0]===st||e[1]===st)
+ if(i>=0){routeStation=st;focusRoute(i)}
+ window.scrollTo(0,0)
+}
+function backToPeak(){
+ selectedPeak=2*date+(band==='PM'?1:0)
+ gotoTab(8,guideStep===5||guideStep===6)
+ window.scrollTo(0,0)
+}
+function choosePeak(i){selectedPeak=i;render()}
+function impactView(){
+ const {peaks,total:t,pairs}=D.impact[budget],p=peaks[selectedPeak],pair=pairs[against],opp=opponents.find(([k])=>k===against)[1]
+ $('filters').innerHTML=select([100,200,400].map(n=>[n,'每峰最多 '+n+' 辆']),budget,'budget=+this.value')+select(opponents.map(([k,t])=>[k,'对照 · '+t]),against,'against=this.value')
+ cards([['全月净改善',fmt(t.gain)+' 辆次','与不调度相比，失衡减少 '+(100*t.gain/t.base).toFixed(2)+'%'],['参与调运',fmt(t.affected)+' 站','累计加重 '+t.negative+' 站，改善 '+t.positive+' 站'],['优于所选对照',pair.wins+' / 42 峰','持平 '+pair.ties+' 峰，落后 '+(42-pair.wins-pair.ties)+' 峰'],['相对对照每峰净改善',sign(+pair.avg.toFixed(2))+' 辆次','95% 区间 ['+pair.ci.map(n=>n.toFixed(1)).join(', ')+']']])
+ const delta=pair.diff[selectedPeak]
+ const effect=delta===0?'持平':(delta>0?'减少 ':'加重 ')+fmt(Math.abs(delta))+' 辆次'
+ explain(guideStep===5?peakName(selectedPeak)+'，相对'+opp+'，全市失衡'+effect+'。点站名可查线路。':
+  '与'+opp+'相比，完整模型在 42 个高峰中有 '+pair.wins+' 次失衡更低，'+pair.ties+' 次持平。')
+ let max=Math.max(...pair.diff.map(Math.abs),1)
+ const grid=Array.from({length:5},(_,i)=>'<b>周'+'一二三四五'[i]+'</b>').join('')+'<span class="emptydays"></span>'+D.dispatch.dates.map((s,i)=>'<div class="peakcell"><small>12/'+s.slice(-2)+'</small>'+[2*i,2*i+1].map(j=>{
+  const v=pair.diff[j],k=v>0?'plus':v<0?'minus':'flat',pct=Math.round(8+Math.abs(v/max)*30)
+  return '<button title="'+peakName(j)+'，相对'+opp+'净改善 '+sign(v)+' 辆次" class="'+k+'" style="--pct:'+pct+'%" aria-pressed="'+(j===selectedPeak)+'" onclick="choosePeak('+j+')"><span>'+(j%2?'晚':'早')+'</span> '+sign(v)+'</button>'}).join('')+'</div>').join('')
+ $('perf').innerHTML='<div class="row" style="flex-wrap:wrap"><h2>与'+opp+'相比 · 失衡减少量（辆次）</h2><div class="legend">'+dot(green,'改善')+dot(red,'加重')+'</div></div><div class="cal">'+grid+'</div><div class="row" style="flex-wrap:wrap"><button onclick="choosePeak('+pair.diff.indexOf(Math.min(...pair.diff))+')">查看最差一峰</button><button onclick="choosePeak('+pair.diff.indexOf(Math.max(...pair.diff))+')">查看最佳一峰</button></div><p class="note">每次抽取 21 个日期，保留同日早晚峰，重复 5,000 次。每次去掉一天后，平均净改善在 '+pair.loo.map(n=>n.toFixed(1)).join(' 到 ')+' 辆次之间。小样本结果仅代表这个月。</p>'
+ const recs=p.stations.slice().sort((a,b)=>orderHarm?a[3]-b[3]:b[3]-a[3])
+ $('side').innerHTML='<div class="row"><h2>'+peakName(selectedPeak)+'</h2><button onclick="peakRoute()">查看调运地图</button></div><p>相对'+opp+' <b style="color:'+(pair.diff[selectedPeak]<0?red:green)+'">'+sign(pair.diff[selectedPeak])+' 辆次</b></p><hr><h2>站点明细 · 固定对照为不调度</h2><p>全市失衡从 '+fmt(p.base)+' 变为 '+fmt(p.loss)+' 辆次</p>'+[['改善',p.good,p.wins,green],['加重',p.bad,p.hurt,red]].map(([l,v,n,col])=>'<div class="row"><span>'+l+' '+n+' 站</span><span style="flex:1;background:#edf3f5"><i style="display:block;height:10px;background:'+col+';width:'+100*v/Math.max(1,p.good,p.bad)+'%"></i></span><b>'+v+' 辆次</b></div>').join('')+'<div class="row"><span>持平 '+p.ties+' 站</span><b>净改善 '+sign(p.gain)+' 辆次</b></div><p class="note">调入为正，调出为负。站点净改善等于原净流量的绝对值减去调运后净流量的绝对值。</p><div class="row"><h2>点站名定位相关线路</h2><button onclick="orderHarm=!orderHarm;render()">'+(orderHarm?'加重优先':'改善优先')+' ⇅</button></div><div class="list">'+recs.map(([i,a,x,g])=>'<button onclick="peakRoute('+i+')"><span>'+esc(S[i][1])+'<br><small>实际净流入 '+sign(a)+'　调运 '+sign(x)+'</small></span><b style="color:'+(g<0?red:g>0?green:'#456')+'">'+sign(g)+'</b></button>').join('')+'</div>'
+}
+
+const tour=[['早峰',0],['晚峰',0],['分区',5],['预测',4],['取舍',6],['反例',8],['对照',8],['集群',7]]
+function explain(text){
+ if(guideStep>=0)$('explanation').textContent=text
+}
+function tourGo(i){
+ guideStep=i
+ if(i<0||i>=tour.length){
+  guideStep=-1;$('tour').hidden=true;$('start').textContent='答辩演示'
+  $('start').focus({preventScroll:true});draw();return
+ }
+ $('start').textContent='退出演示';$('tour').hidden=false
+ const backwards=document.activeElement?.id==='previous'
+ $('tour').innerHTML='<div class="row"><b>'+ (i+1)+' / '+tour.length+'　'+tour[i][0]+'</b><span id="explanation"></span><div><small>← → 翻页　Esc 退出</small><button id="previous" onclick="tourGo(guideStep-1)" '+(i?'':'disabled')+'>上一步</button> <button id="next" onclick="tourGo(guideStep+1)">'+(i===tour.length-1?'结束':'下一步')+'</button></div></div>'
+ day='W';band=i===1?'PM':'AM';parts=8;budget=200;method='0.6';selectedPeak=32;against=i===6?'history':'none';orderHarm=true;site=0;scaleN=42;baseline='local24';metric='median';date=16
+ gotoTab(tour[i][1],true)
+ if(i<2)focusStation(S.findIndex(s=>s[0]==='5470.12'))
+ $('side').scrollTop=0
+ $(backwards&&i?'previous':'next').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+window.onkeydown=e=>{
+ if(guideStep<0||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||e.defaultPrevented)return
+ if(e.key==='Escape'){tourGo(-1);return}
+ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||!['ArrowRight','ArrowLeft'].includes(e.key))return
+ e.preventDefault()
+ if(!e.repeat)tourGo(Math.max(0,guideStep+(e.key==='ArrowRight'?1:-1)))
+}
+
+function render(){
+ $('nav').innerHTML=[0,1,2,5,4,3,6,8,7].map(i=>'<button class="'+(tab===i?'on':'')+'" onclick="gotoTab('+i+')">'+tags[i]+'</button>').join('')
+ $('title').textContent=titles[tab];$('sub').textContent=desc[tab]
+ const bands=[['AM','早高峰  07–09 时'],['PM','晚高峰  17–19 时'],['REST','其余 20 小时']]
+ $('filters').innerHTML=tab<2?select([['W','工作日'],['E','周末']],day,'day=this.value')+select(bands,band,'band=this.value'):
+ tab===2?select([3,4,5,6].map(x=>[x,'K = '+x]),k,'k=+this.value'):tab===5?select([2,4,6,8,10,16].map(x=>[x,x+' 个分区']),parts,'parts=+this.value'):
+ tab===4?select(bands.slice(0,2),band,'band=this.value')+select(D.dispatch.sample.map((s,i)=>[i,esc(S[s][1])]),site,'site=+this.value'):
+ (tab===3?select(D.dispatch.dates.map((s,i)=>[i,s.slice(5)]),date,'date=+this.value')+select(bands.slice(0,2),band,'band=this.value'):'')+select([100,200,400].map(n=>[n,'每峰 '+n+' 辆']),budget,'budget=+this.value')+select(methods,method,'method=this.value')
+ let charts=tab===4||tab===6||tab===7||tab===8
+ $('map').hidden=charts;$('mapbar').style.display=charts?'none':'flex';$('perf').hidden=!charts;$('tip').style.display='none'
+  $('side').scrollTop=0
+ if(tab===7){showBench();return}
+ if(tab===8){impactView();return}
+ const key=day+band
+ rows=S.map((s,i)=>{let a=0,b=0;series(i).forEach(([o,d],h)=>{if(inBand(h)){a+=o;b+=d}});return {i,a,b,f:b-a}})
+ grid=D.grid[key];edges=[];let bar='',legend=''
+ if(tab===0){
+ let ts=D.times.filter(([d,h])=>((new Date(d).getUTCDay()+6)%7<5)===(day==='W')&&inBand(h)),num=D.volume[key]
+ cards([['有效骑行总量',fmt(D.quality.valid),'整个归档 · '+fmt(S.length)+' 个站点'],['时段借出',fmt(num),'会员占比 '+(100*sum(ts.filter(t=>t[2]==='member').map(t=>t[3]))/num).toFixed(1)+'%'],['时段归还',fmt(sum(rows.map(r=>r.b))),'含此前出发的骑行'],['平均骑行时长',(sum(ts.map(t=>t[4]))/60000/num).toFixed(2)+' 分钟','按本时段出发统计']])
+ bar=modes(['站点净流量','500 m 网格'],mode,'mode')
+ legend=mode? '颜色越深，借还总量越大':dot(red,'净流出')+dot(blue,'净流入')+dot('#92a4ae','持平')
+ if(pick<0)pick=rows.reduce((a,b)=>Math.abs(a.f)>Math.abs(b.f)?a:b).i
+ detail()
+ }else if(tab===1){
+ edges=D.od[key].slice(0,20)
+ cards([['时段出发',fmt(D.volume[key]),'含同站往返'],['最热门路线',edges[0][2]+' 次','单向跨站'],['前 20 条合计',fmt(sum(edges.map(r=>r[2]))),'仅跨站行程'],['涉及站点',new Set(edges.flatMap(r=>r.slice(0,2))).size,'前 20 条路线去重']])
+ bar='<h2>跨站流向 · TOP 20</h2>';legend=dot(green,'骑行方向')+dot(red,'选中路线')
+ routeList()
+ }else if(tab===2){
+ let m=D.clusters[k]
+ cards([['站点数',fmt(S.length),'全年站点'],['分组数',k,'标准化后聚类'],['轮廓系数',m.silhouette,'越接近 1，分组越清晰'],['收敛轮数',m.iterations,'随机种子 42 · 10 次初始化']])
+ bar='<h2>K-Means</h2>';legend=m.centers.map((_,j)=>dot(palette[j],'组 '+(j+1))).join('')
+ $('side').innerHTML='<h2>各组日均特征</h2><small>点击分组突出显示，再点一次恢复全图</small><div class="list">'+m.centers.map(([n,a,b,o,d,e],j)=>'<button class="'+(cluster===j?'sel':'')+'" onclick="cluster=cluster==='+j+'?-1:'+j+';render()"><span>'+dot(palette[j],'组 '+(j+1))+'　<b>'+n+' 站</b><br>早峰净流量 '+sign(a)+'　晚峰 '+sign(b)+'<br><small>借 '+o+'　还 '+d+'　周末借还 '+e+'</small></span></button>').join('')+'</div><p class="note">聚类刻画行为，无法从骑行记录确认土地用途。早晚高峰使用工作日均值，其余借还量使用全年日均值。</p>'
+ }else if(tab===3){
+ dispatch()
+ bar='<h2>模拟调运方向</h2>';legend=dot(blue,'调出')+dot(red,'调入')
+ }else if(tab===5){partitions();bar='<h2>自适应四叉树</h2>';legend='颜色代表分区 · 点击右侧列表筛选'}
+ else if(tab===4){forecast();return}else{trade();return}
+  $('mapbar').innerHTML=bar+'<div class="legend">'+legend+'</div>';draw()
+}
+function detail(){
+ let {a,b,f}=rows[pick],s=series(pick),max=Math.max(...s.flat(),1)
+ const period={AM:'早峰',PM:'晚峰',REST:'其余时段'}[band]
+ explain(mode?'网格颜色表示借还总量。切回站点净流量可查看单站方向。':(day==='W'?'工作日':'周末')+period+'，'+S[pick][0]+' 站'+(f===0?'借还持平':(f>0?'净流入 ':'净流出 ')+fmt(Math.abs(f))+' 辆次')+'。')
+ $('side').innerHTML='<div class="row"><h2>站点详情</h2><span class="chip">'+esc(S[pick][0])+'</span></div><input class="search" placeholder="查找站名或编号" oninput="rank(this.value)"><h3>'+esc(S[pick][1])+'</h3><div class="row">'+dot(red,'借 '+fmt(a))+dot(blue,'还 '+fmt(b))+'<b style="color:'+color(f)+'">净 '+sign(f)+'</b></div><div class="bars">'+s.map(([x,y],h)=>'<div class="'+(inBand(h)?'peak':'')+'" title="'+h+' 时 借 '+x+' / 还 '+y+'"><i style="background:'+red+';height:'+100*x/max+'%"></i><i style="background:'+blue+';height:'+100*y/max+'%"></i></div>').join('')+'</div><div class="row muted"><span>00</span><span>06</span><span>12</span><span>18</span><span>23 时</span></div><hr><h2>按净流量绝对值排序</h2><div class="list" id="rank"></div>'
+ rank('')
+}
+function rank(str){
+ let q=str.toLowerCase().trim()
+ $('rank').innerHTML=rows.filter(({i})=>S[i].slice(0,2).join(' ').toLowerCase().includes(q)).sort((a,b)=>Math.abs(b.f)-Math.abs(a.f)).slice(0,30).map(({i,f})=>'<button class="'+(pick===i?'sel':'')+'" onclick="focusStation('+i+')"><span>'+esc(S[i][1])+'</span><b style="color:'+color(f)+'">'+sign(f)+'</b></button>').join('')||'未找到匹配站点'
+}
+function focusStation(i){pick=i;cx=S[i][2];cy=S[i][3];mode=0;render()}
+function routeList(prefix=''){
+ $('side').innerHTML=prefix+'<h2>'+(tab===1?'热门起终点':'调出站 → 调入站')+'</h2><div class="list">'+edges.map(([i,j,v,m],l)=>'<button class="'+(route===l?'sel':'')+'" onclick="focusRoute('+l+')"><span>'+esc(S[i][1])+'<br>→ '+esc(S[j][1])+'</span><b>'+v+(tab===1?' 次':' 辆<br><small>'+m+' m</small>')+'</b></button>').join('')+'</div>'
+}
+function focusRoute(l){
+ if(!edges[l].slice(0,2).includes(routeStation))routeStation=-1
+ route=l;let [i,j]=edges[l];cx=(S[i][2]+S[j][2])/2;cy=(S[i][3]+S[j][3])/2;span=Math.max(3,2*Math.hypot(S[i][2]-S[j][2],S[i][3]-S[j][3]))
+ let scroll=$('side').scrollTop;render();$('side').scrollTop=scroll
+}
+
+function dispatch(){
+ const j=2*date+(band==='PM'?1:0),key=budget+'/'+method,all=D.dispatch.plans,agg=D.policy[key]
+ const [base,loss,n,km,worse,arcs]=all[key][j]
+ edges=arcs
+ explain(peakName(j)+'，模拟调运 '+n+' 辆，全市失衡从 '+fmt(base)+' 变为 '+fmt(loss)+' 辆次。')
+ cards([['本峰调运',n+' 辆',edges.length+' 条线路 · 上限 '+budget],['本峰失衡降幅',((1-loss/base)*100).toFixed(2)+'%',fmt(base)+' → '+fmt(loss)],['本峰运输量',km.toFixed(1)+' 车公里','自行车数 × 直线距离'],['加重站点',worse+' 站','相对未调度的本峰净失衡']])
+ let table='<h2>同一预算 · 42 个高峰</h2><table><tr><th>策略</th><th>降幅</th><th>车公里/峰</th></tr>'+methods.map(([v,l])=>{let [p,km]=D.policy[budget+'/'+v];return '<tr style="'+(v===method?'background:#def5ee;font-weight:bold':'')+'"><td>'+l+'</td><td>'+p.toFixed(2)+'%</td><td>'+km.toFixed(1)+'</td></tr>'}).join('')+'</table>'
+ const selected=edges[route]
+ let summary=selected?'<div class="routeFocus"><b>当前线路 · '+selected[2]+' 辆 · '+selected[3]+' m</b><br>'+esc(S[selected[0]][1])+' → '+esc(S[selected[1]][1])+'</div>':''
+ if(routeStation>=0){
+  const st=routeStation,related=edges.map((e,l)=>l).filter(l=>edges[l][0]===st||edges[l][1]===st)
+  const net=sum(related.map(l=>edges[l][2]*(edges[l][1]===st?1:-1)))
+  summary='<div class="routeFocus"><b>'+esc(S[st][1])+'</b><br>本峰共 '+related.length+' 条线路，净调'+(net>=0?'入':'出')+' '+Math.abs(net)+' 辆</div>'+
+   '<div class="list" style="margin-bottom:10px">'+related.map(l=>{
+    const [from,to,count,metres]=edges[l]
+    return '<button aria-pressed="'+(route===l)+'" class="'+(route===l?'sel':'')+'" onclick="focusRoute('+l+')"><span style="text-wrap:balance"><small>'+(route===l?'当前线路 · ':'')+(from===st?'调往':'来自')+'</small><br>'+esc(S[from===st?to:from][1])+'</span><b>'+count+' 辆 · '+metres+' m</b></button>'
+   }).join('')+'</div>'
+ }
+ routeList(summary+(method==='0.6'?'<button style="width:100%;margin-bottom:8px;color:#08796c" onclick="backToPeak()">查看本峰站点影响</button>':'')+(loss>base?'<p class="note" style="color:#a23824;background:#fff0e7"><b>本峰调度使失衡加重 '+((loss/base-1)*100).toFixed(2)+'%</b><br>这是回测结果。实际执行前需核对假日需求和库存。</p>':'')+'<button style="width:100%;color:#007968" onclick="gotoTab(6)">比较成本与收益 ↗</button><p class="note">选中方案在 42 个高峰共下降 '+agg[0].toFixed(2)+'%。库存与容量为模拟值，单站上限 10 辆，半径 2 km。仅作历史回放。</p>'+table+'<hr>')
+}
+function line(data,colors){
+ const max=Math.max(1,...data.flat().map(Math.abs)),w=545
+ let px=i=>41+i*(w-2)/(data[0].length-1),py=x=>112-92*x/max
+ let s='<svg viewBox="-12 0 626 245" style="width:100%;margin-top:8px;font:12px Segoe UI;fill:#55707d">'
+ for(let a of [-max,-max/2,0,max/2,max])s+='<path d="M40 '+py(a)+'h545" stroke="'+(a?'#dce7eb':'#91aeb8')+'"/><text x="32" text-anchor="end" y="'+(py(a)+4)+'">'+a.toFixed(1)+'</text>'
+ data.forEach((row,j)=>{s+='<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.5" points="'+row.map((v,i)=>px(i)+','+py(v)).join(' ')+'"/>';row.forEach((v,i)=>{s+='<circle cx="'+px(i)+'" cy="'+py(v)+'" r="3" fill="'+colors[j]+'"><title>'+D.dispatch.dates[i]+'　'+['观测','完整模型','Spark GBT','20 日均值'][j]+' '+Number(v.toFixed(2))+'</title></circle>'})})
+ D.dispatch.dates.forEach((d,i)=>{if(i%4===0)s+='<text x="'+px(i)+'" y="228" text-anchor="middle">'+d.slice(5)+'</text>'})
+ return s+'</svg>'
+}
+function forecast(){
+ const p=D.scores,m=p.metrics,j=band==='AM'?0:1
+ cards([['测试站点',fmt(p.sites),'第一季度借还 ≥ 300'],['站点 × 高峰',fmt(p.test),'12 月 · 21 个工作日（含节假日）'],['完整模型 MAE',m.gb[1].mae.toFixed(3),'相对 20 日均值下降 '+((1-m.gb[1].mae/m.mean20[1].mae)*100).toFixed(2)+'%'],['Spark GBT MAE',m.spark[1].mae.toFixed(3),'本机 3 线程 · 24 个训练分区']])
+ explain('12 月全部测试站点的 MAE 从完整模型的 '+m.gb[1].mae.toFixed(3)+' 变为去掉天气后的 '+m.dry[1].mae.toFixed(3)+'。')
+ const r=D.dispatch
+ $('perf').innerHTML='<h2>'+esc(S[r.sample[site]][1])+'　<small>逐日净流量 · 辆次</small></h2><div class="legend">'+dot('#18394d','观测')+dot(green,'完整模型')+dot('#d78b27','Spark GBT')+dot('#9d9ab7','20 日均值')+'</div>'+line(['actual','pred','spark','baseline'].map(k=>r[k].filter((_,i)=>i%2===j).map(v=>v[site])),['#18394d',green,'#d78b27','#9d9ab7'])+'<p class="note">图中只列测试期平均绝对净流量最大的 60 站供查看。模型评估用全部 1,821 站。正值表示归还多于借出。悬停点位可读数。</p><div class="row"><h2>按时间划分</h2><button onclick="gotoTab(3)">看调度回测 →</button></div><p>1–3 月确定站点与聚类　·　4–10 月训练　·　11 月验证　·　12 月测试</p><small>每峰预测使用此前已完成的历史高峰和开始前两小时的天气再分析值。</small>'
+ const names={lag7:'上周同期',mean20:'20 日均值',mean5:'5 日均值',rf:'随机森林',spark:'Spark GBT',gb:'完整梯度提升',dry:'去天气',nongeo:'去空间与聚类'}
+ $('side').innerHTML='<h2>预测误差对比</h2><small>12 月两峰合计 · MAE 与 RMSE 越低越好</small><table><tr><th>模型</th><th>MAE</th><th>RMSE</th><th>方向</th></tr>'+Object.entries(names).map(([k,v])=>'<tr '+(k==='gb'?'class="winner"':k==='dry'?'class="ref"':'')+'><td>'+v+'</td><td>'+m[k][1].mae.toFixed(3)+'</td><td>'+m[k][1].rmse.toFixed(3)+'</td><td>'+(m[k][1].direction*100).toFixed(1)+'%</td></tr>').join('')+'</table><p class="note">方向准确率仅计算 |实际净流量| ≥ 5 的样本。完整模型按 11 月主模型 MAE 选出，最后两行是消融实验。</p><h2>哪些输入有用？</h2><p>去掉天气后误差上升。去掉空间和聚类后 MAE 略降，RMSE 略升，说明这些特征的收益有限。</p>'
+}
+function trade(){
+ let data=methods.map(([v,name])=>({v,name,val:D.policy[budget+'/'+v]}))
+ let front=data.filter(a=>!data.some(b=>b.val[1]<=a.val[1]&&b.val[0]>=a.val[0]&&b!==a)).sort((a,b)=>a.val[1]-b.val[1])
+ let row=data.find(d=>d.v===method),[rate,km,n,bad]=row.val
+ cards([['累计失衡降幅',rate.toFixed(2)+'%',row.name],['每峰运输量',km.toFixed(1)+' 车公里','全部 42 峰均值'],['每峰调运',n.toFixed(1)+' 辆','上限 '+budget+' 辆'],['加重站次',fmt(bad),'42 个高峰合计']])
+ const km0=D.policy[budget+'/0'][1]
+ const saving=100*(1-km/km0)
+ explain(method==='0'?'不计距离时，每峰运输量为 '+km.toFixed(1)+' 车公里。切换到 λ = 0.6 比较成本。':
+  '相对完整模型 λ = 0，当前方案每峰运输量'+(saving>=0?'减少 ':'增加 ')+Math.abs(saving).toFixed(1)+'%，失衡降幅为 '+rate.toFixed(2)+'%。')
+ let xmax=Math.max(...data.map(d=>d.val[1]))*1.07,ymax=Math.max(...data.map(d=>d.val[0]))*1.1,xx=d=>47+500*d.val[1]/xmax,yy=d=>304-265*d.val[0]/ymax
+ let s='<svg class="cost" viewBox="0 0 590 360" style="width:100%;font:14px Segoe UI;fill:#55707d"><text x="10" y="16">失衡降幅 (%)</text>'
+ for(let i=0;i<=5;i++){let y=304-53*i;s+='<path d="M47 '+y+'h500" stroke="#dce7eb"/><text x="35" text-anchor="end" y="'+(y+4)+'">'+(ymax*i/5).toFixed(1)+'</text><text x="'+(47+i*100)+'" text-anchor="middle" y="325">'+(xmax*i/5).toFixed(0)+'</text>'}
+ s+='<text x="240" y="352">运输量（车公里 / 峰）</text><polyline stroke="'+green+'" stroke-width="2" fill="none" points="'+front.map(d=>xx(d)+','+yy(d)).join(' ')+'"/>'
+ for(let d of [...data.filter(d=>d!==row),row])s+='<circle style="cursor:pointer" onclick="method=\''+d.v+'\';render()" cx="'+xx(d)+'" cy="'+yy(d)+'" r="'+(d===row?8:5)+'" fill="'+(d===row?red:front.includes(d)?green:'#71849e')+'" stroke="white"><title>'+d.name+'　'+d.val[0].toFixed(2)+'% / '+d.val[1].toFixed(1)+' 车公里</title></circle>'
+ $('perf').innerHTML='<h2>成本与收益 · 离散帕累托前沿</h2><div class="legend">'+dot(green,'非支配方案')+dot(red,'当前选择')+dot('#71849e','其他方案')+'</div>'+s+'</svg><small>同一预算下，根据测试期结果事后比较 9 个候选点。向左更省距离，向上抵消的失衡更多。</small>'
+ $('side').innerHTML='<h2>点击策略切换</h2><div class="list">'+data.map(d=>'<button class="'+(row===d?'sel':'')+'" onclick="method=\''+d.v+'\';render()">'+'<span>'+d.name+'</span><b>'+d.val[0].toFixed(2)+'%　'+d.val[1].toFixed(1)+' 车公里</b></button>').join('')+'</div><p class="note">λ 为每车公里的距离惩罚，λ 越高越倾向短途。历史与 Spark 对照均取 0.6。车公里按自行车数量计算，不是卡车里程。</p><button onclick="gotoTab(3)">查看所选线路 →</button>'
+}
+function partitions(){
+ let a=D.spatial.tests[parts],q=a.quad
+ cards([['留出借还事件',fmt(D.spatial.total),'11–12 月 · 合并前站点键'],['四叉树叶区',a.leaves.length,'按 1–10 月历史负载划分'],['最大 / 平均负载',q.L.toFixed(3),'四叉树 · 越接近 1 越好'],['负载变异系数',q.cv.toFixed(3),'当前 '+parts+' 个逻辑分区']])
+ explain(parts+' 个分区的峰均比越接近 1 越均衡。网格 + LPT 为 '+a.fixedLPT.L.toFixed(3)+'，四叉树 + LPT 为 '+q.L.toFixed(3)+'。')
+ let keys=[['hash','站号哈希'],['fixed','网格哈希'],['fixedLPT','网格 + LPT'],['quad','四叉树 + LPT']]
+ $('side').innerHTML='<h2>负载倾斜对照</h2><table><tr><th>分区策略</th><th>峰均比</th><th>变异系数</th></tr>'+keys.map(([k,v])=>'<tr class="'+(a[k].L===Math.min(...keys.map(([key])=>a[key].L))?'winner':'')+'"><td>'+v+'</td><td>'+a[k].L.toFixed(3)+'</td><td>'+a[k].cv.toFixed(3)+'</td></tr>').join('')+'</table><p class="note">LPT 每次将最重的剩余区域分给当前最轻的分区。这里回放 Java Partitioner 的分流结果，不计作集群提速。</p><h2>四叉树各分区事件数</h2><div class="list">'+q.load.map((n,j)=>'<button onclick="cluster=cluster==='+j+'?-1:'+j+';render()" class="'+(cluster===j?'sel':'')+'">'+dot(palette[j],'分区 '+(j+1))+'<b>'+fmt(n)+'</b></button>').join('')+'</div><hr><h2>500 次空间检索</h2>'+['全扫描','固定网格','四叉树','KD 树'].map((l,i)=>'<div class="row">'+l+'<b>'+Object.values(D.spatial.benchmark)[i].slice().sort((a,b)=>a-b)[2].toFixed(2)+' ms</b></div>').join('')+'<small>半径 1 km · 5 轮中位数，逐次集合一致</small>'
+}
+function home(full=false){cx=full?3.6:2.3;cy=full?1:-.9;span=full?30:15;draw()}
+function zoom(f,x=W/2,y=H/2){let old=span;span=Math.min(44,Math.max(.65,span/f));cx+=(x-W/2)/z*(1-span/old);cy-=(y-H/2)/z*(1-span/old);draw()}
+const X=x=>(x-cx)*z+W/2,Y=y=>(cy-y)*z+H/2
+function circle(x,y,r,col,border=false){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill();if(border){c.strokeStyle='white';c.lineWidth=1.4;c.stroke()}}
+function draw(){
+ if(tab===4||tab===6||tab===7||tab===8||!rows.length)return
+ W=C.clientWidth;H=C.clientHeight;let d=window.devicePixelRatio||1;C.width=W*d;C.height=H*d;c.scale(d,d);z=Math.min(W,H)/span
+ c.fillStyle='#f8f9f5';c.strokeStyle='#c0d0d4';c.lineWidth=1
+ for(let ring of D.shore){c.beginPath();for(let [x,y] of ring)c.lineTo(X(x),Y(y));c.closePath();c.fill();c.stroke()}
+ c.strokeStyle='#8ca6ad23';c.beginPath()
+ for(let i=-50;i<50;i++){c.moveTo(X(i),0);c.lineTo(X(i),H);c.moveTo(0,Y(i));c.lineTo(W,Y(i))}c.stroke()
+ c.fillStyle='#617e8c';c.textAlign='center';c.font='bold 12px Segoe UI'
+ for(let [x,y,str] of [[-2.8,2,'HUDSON RIVER'],[9,1,'QUEENS'],[1.4,6.8,'MANHATTAN'],[5,-7.8,'BROOKLYN'],[9,11,'BRONX']]){
+  const pad=5+str.length*5
+  if(X(x)>pad&&X(x)<W-pad&&Y(y)>14&&Y(y)<H-32)c.fillText(str,X(x),Y(y))
+ }
+ if(tab===5){
+ for(let [x,y,w,j,n] of D.spatial.tests[parts].leaves){
+ c.globalAlpha=(cluster<0||j===cluster)?.59:.055;c.fillStyle=palette[j];c.fillRect(X(x),Y(y+w),z*w,z*w);c.strokeStyle='white';c.lineWidth=1;c.strokeRect(X(x),Y(y+w),z*w,z*w)
+ }
+ c.globalAlpha=1;for(let s of S)circle(X(s[2]),Y(s[3]),1,'#12334580')
+ }else if(tab===0&&mode){
+ let max=Math.max(...grid.map(r=>r[2]+r[3]))
+ for(let [x,y,a,b] of grid){c.fillStyle='rgba(0,119,105,'+Math.sqrt((a+b)/max)+')';c.fillRect(X(x/2),Y((y+1)/2),z/2-.5,z/2-.5)}
+ }else if(tab===0||tab===2){
+ let m=D.clusters[k],order=rows.slice().sort((a,b)=>Math.abs(a.f)-Math.abs(b.f))
+ for(let {i,f,a,b} of order){
+ if(tab===0&&a+b===0)continue
+ let j=m.labels[i],s=S[i],r=tab===2?3.7:Math.min(11,1.8+Math.sqrt(Math.abs(f))*.105)
+ c.globalAlpha=tab===2?(cluster===-1||cluster===j?.88:.085):f===0?.35:.78
+ circle(X(s[2]),Y(s[3]),r,tab===2?palette[j]:color(f),r>6)
+ }
+ c.globalAlpha=1
+ if(tab===0&&pick>=0){let s=S[pick],x=X(s[2]),y=Y(s[3]);circle(x,y,10,'#0e2c3f',true);circle(x,y,5,color(rows[pick].f))}
+ }else{
+ for(let s of S)circle(X(s[2]),Y(s[3]),1.4,'#728f9e55')
+ let mx=edges[0]?.[2]||1
+ edges.forEach(([i,j,v],l)=>{
+ let x=X(S[i][2]),y=Y(S[i][3]),a=X(S[j][2]),b=Y(S[j][3]),angle=Math.atan2(b-y,a-x),len=Math.hypot(b-y,a-x),co=route===l?red:green
+ c.globalAlpha=route===-1?.82:route===l?1:.12
+ c.save();c.translate(x,y);c.rotate(angle);c.strokeStyle=co;c.lineWidth=1+3*v/mx;c.beginPath();c.moveTo(0,0);c.lineTo(len,0);c.stroke()
+ c.fillStyle=co;c.beginPath();c.moveTo(len*.6+5,0);c.lineTo(len*.6-4,5);c.lineTo(len*.6-4,-5);c.fill();c.restore()
+ circle(x,y,4,tab===3?blue:green,true);circle(a,b,4,tab===3?red:co,true)
+ });c.globalAlpha=1
+ }
+ c.textAlign='left';c.fillStyle='#183847';c.font='12px Segoe UI';let km=span>6?2:.2;c.fillRect(15,H-18,z*km,2);c.fillText(km+' km',15,H-24)
+}
+function nearest(x,y){
+ let best=14,id=-1
+ S.forEach((s,i)=>{let d=Math.hypot(X(s[2])-x,Y(s[3])-y);if(d<best){best=d;id=i}})
+ return id
+}
+C.onpointerdown=e=>{C.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,cx,cy];$('tip').style.display='none'}
+C.onpointermove=e=>{
+ let x=e.offsetX,y=e.offsetY,t=$('tip')
+ if(drag){cx=drag[2]-(x-drag[0])/z;cy=drag[3]+(y-drag[1])/z;draw();return}
+ let i=nearest(x,y),msg=''
+ if(tab===5){let a=cx+(x-W/2)/z,b=cy-(y-H/2)/z,g=D.spatial.tests[parts].leaves.find(([u,v,w])=>u<=a&&a<u+w&&v<=b&&b<v+w);if(g)msg='分区 '+(g[3]+1)+' · 边长 '+g[2]+' km · 历史 '+fmt(g[4])+' 次'}
+ else if(tab===0&&mode){let g=grid.find(([a,b])=>a===Math.floor((cx+(x-W/2)/z)*2)&&b===Math.floor((cy-(y-H/2)/z)*2));if(g)msg='网格 ('+g[0]+', '+g[1]+')　借 '+g[2]+' / 还 '+g[3]}
+ else if(i>=0)msg=S[i][1]+(tab===0?'　净 '+sign(rows[i].f):tab===2?'　组 '+(D.clusters[k].labels[i]+1):'')
+ t.style.display=msg?'block':'none';t.textContent=msg;t.style.left=Math.max(4,Math.min(W-245,x+14))+'px';t.style.top=Math.max(6,y-50)+'px'
+}
+C.onpointerup=e=>{if(drag&&Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1])<4){let i=nearest(e.offsetX,e.offsetY);if(i>=0&&tab===0&&!mode){pick=i;detail();$('side').scrollTop=0;draw()}else if(i>=0&&tab===2){cluster=D.clusters[k].labels[i];render()}}drag=null}
+C.onpointercancel=()=>drag=null;C.onpointerleave=()=>$('tip').style.display='none'
+C.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.offsetX,e.offsetY)}
+window.onresize=draw;render()
+</script></html>

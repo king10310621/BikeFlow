@@ -1,0 +1,2 @@
+MASTER=local[3] N=553584 partitions=24
+train_ms=94371

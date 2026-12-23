@@ -1,0 +1,10 @@
+Local reproduction check | Python 3.13.0
+Inputs shared between runs: bundled station cube, weather, Spark predictions and project settings.
+Default reproduce.py rerun. No Spark retraining or raw CSV re-ingest during this check.
+Six recomputed results were byte-identical to the original run. SHA-256:
+c569187fbccb467b4585d1c3c10b84e5d53ad16413640d84ac7be3884b5a295e  forecast.csv
+d26aa3e39d391d5e1bce160f638f8b1fdafbf23f455293f2ad15ed53873200c0  dispatch.csv
+f1e069b126a17478acdf1abcc4dfe6dbfdd5f364808adce97555e5f42dddb2a1  scores.csv
+9a52ca08bcbf6f4b0787d7719f5323c8da0c54ccee2718c9cc49fe1d7e4faf92  policy.json
+118ea7360b8933e69c1d51844ee2dd0ef23076fab8f2122171880ab5eb9e6bf6  dispatch.json
+f9599f5070179288add685439df114fca6cc0cf0cf193c39a539f363d9e6982d  scores.json
